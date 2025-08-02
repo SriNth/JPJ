@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Package Pricing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      padding: 40px;
+    }
+
+    .pricing-container {
+      display: flex;
+      flex-direction: row;  /* show cards side by side */
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      background: #fff0f5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-header h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .per-sqft {
+      font-size: 14px;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid #eee;
+    }
+
+    .accordion-title {
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 500;
+      padding: 8px 0;
+    }
+
+    .accordion-title:hover {
+      color: #fff0f5;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      color: #555;
+      padding-left: 10px;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 100px;
+      margin-top: 5px;
+    }
+
+    .btn {
+      background:#fff0f5; 
+      color: white;
+      border: none;
+      margin: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #fff0f5;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="pricing-container">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-header">
+        <h3>BASIC PACKAGE</h3>
+        <div class="price">₹ 0000 <span class="per-sqft">per sqft</span></div>
+      </div>
+      <div class="card-body">
+        <div class="accordion-item">
+          <div class="accordion-title">Design <span>+</span></div>
+          <div class="accordion-content">Basic architectural layout.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">Project Management <span>+</span></div>
+          <div class="accordion-content">Basic supervision and scheduling.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">Structure <span>+</span></div>
+          <div class="accordion-content">RCC framed structure.</div>
+        </div>
+      </div>
+      <button class="btn">GET DETAILED SPECIFICATION</button>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-header">
+        <h3>STANDARD PACKAGE</h3>
+        <div class="price">₹ 0000 <span class="per-sqft">per sqft</span></div>
+      </div>
+      <div class="card-body">
+        <div class="accordion-item">
+          <div class="accordion-title">Design <span>+</span></div>
+          <div class="accordion-content">Enhanced layout and 3D rendering.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">Project Management <span>+</span></div>
+          <div class="accordion-content">Dedicated project manager support.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">Structure <span>+</span></div>
+          <div class="accordion-content">Premium RCC structure with waterproofing.</div>
+        </div>
+      </div>
+      <button class="btn">GET DETAILED SPECIFICATION</button>
+    </div>
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-header">
+        <h3>PREMIUM PACKAGE</h3>
+        <div class="price">₹ 0000 <span class="per-sqft">per sqft</span></div>
+      </div>
+      <div class="card-body">
+        <div class="accordion-item">
+          <div class="accordion-title">Design <span>+</span></div>
+          <div class="accordion-content">Enhanced layout and 3D rendering.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">Project Management <span>+</span></div>
+          <div class="accordion-content">Dedicated project manager support.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">Structure <span>+</span></div>
+          <div class="accordion-content">Premium RCC structure with waterproofing.</div>
+        </div>
+      </div>
+      <button class="btn">GET DETAILED SPECIFICATION</button>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.accordion-title').forEach(title => {
+      title.addEventListener('click', () => {
+        const sectionName = title.textContent.trim().split('+')[0].trim(); // Get section name like "Design"
+        
+        document.querySelectorAll('.accordion-item').forEach(item => {
+          const currentTitle = item.querySelector('.accordion-title');
+          const currentName = currentTitle.textContent.trim().split('+')[0].trim();
+
+          if (currentName === sectionName) {
+            item.classList.toggle('active');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
